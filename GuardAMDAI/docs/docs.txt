@@ -1,0 +1,77 @@
+# GuardAMD AI Architecture
+
+## Overview
+GuardAMD AI is a machine learning system for predicting Acid Mine Drainage (AMD) risk and water quality conditions.
+
+## Components
+
+### 1. API Layer (FastAPI)
+- Handles incoming requests
+- Endpoint: /predict
+
+### 2. ML Model
+- Random Forest model
+- Predicts pH and environmental risk
+
+### 3. Risk Engine
+- Classifies risk level (LOW, MEDIUM, HIGH)
+
+### 4. Recommendation System
+- Generates mitigation actions
+- Example: liming dosage recommendation
+
+## Flow
+Input → Preprocessing → Model → Risk Engine → Recommendation → Output
+
+# API Specification
+
+## GET /
+
+Response:
+```json
+{
+  "message": "GuardAMD AI API Running"
+}
+
+{
+  "ph": 5.2,
+  "tss": 80,
+  "debit": 120,
+  "fe": 2,
+  "mn": 1,
+  "rainfall": 15
+}
+
+{
+  "predicted_ph": 4.8,
+  "risk_level": "HIGH",
+  "recommendation": "Segera lakukan pengapuran.",
+  "lime_dosage": "450 kg CaO"
+}
+
+
+---
+
+## 📄 C. `model_explanation.md`
+
+```md id="model1"
+# ML Model Explanation
+
+## Model Used
+Random Forest Regressor
+
+## Target
+Predict pH value in mine water
+
+## Features
+- ph
+- tss
+- debit
+- fe
+- mn
+- rainfall
+
+## Output
+- predicted pH
+- risk level
+- recommendation
